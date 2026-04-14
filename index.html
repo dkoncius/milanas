@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Milanas – mados, dizaino ir istorijos miestas. Sužinokite apie Duomo, Galleria Vittorio Emanuele II, Sforcų pilį ir Milano kultūrą.">
+    <meta name="theme-color" content="#2A2B2A" id="meta-theme">
+    <title>Atrask Milaną | Mados ir istorijos sostinė</title>
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Atrask Milaną | Mados ir istorijos sostinė">
+    <meta property="og:description" content="Milanas – mados, dizaino ir istorijos miestas. Duomo, Galleria Vittorio Emanuele II, Castello Sforzesco ir daugiau.">
+    <meta property="og:image" content="images/milan-1.jpg">
+    <meta property="og:image:alt" content="Milano miesto vaizdas">
+    <meta property="og:locale" content="lt_LT">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --charcoal: #2A2B2A;
+            --gold: #C9A227;
+            --gold-mid: #d4b03d;
+            --gold-hover: #b5952f;
+            --soft-gray: #F3EFE8;
+            --cream: #FAF7F2;
+            --white: #FFFFFF;
+            --text-main: #3D3D3D;
+
+            --font-heading: 'Playfair Display', 'Times New Roman', Times, serif;
+            --font-body: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+            --section-padding: clamp(2.75rem, 6vw, 5rem);
+            --nav-h: 3.5rem;
+            --transition: all 0.3s ease-in-out;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --charcoal: #eceae6;
+                --text-main: #d4d2ce;
+                --soft-gray: #1e1e20;
+                --cream: #18181a;
+                --white: #242426;
+            }
+        }
+
+        [data-theme="dark"] {
+            --charcoal: #eceae6;
+            --text-main: #d4d2ce;
+            --soft-gray: #1e1e20;
+            --cream: #18181a;
+            --white: #242426;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            z-index: 200;
+            padding: 1rem 1.5rem;
+            background: var(--gold);
+            color: var(--charcoal);
+            font-weight: 600;
+            border-radius: 0 0 4px 0;
+        }
+
+        .skip-link:focus {
+            left: 0;
+            top: 0;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-main);
+            background-color: var(--soft-gray);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            color: var(--charcoal);
+            font-weight: 600;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 3px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--section-padding) 2rem;
+        }
+
+        /* —— Viršutinė juosta —— */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            min-height: var(--nav-h);
+            padding: 0.5rem 1.25rem;
+            background: rgba(42, 43, 42, 0.88);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .site-header .logo {
+            font-family: var(--font-heading);
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--white);
+            letter-spacing: 0.04em;
+        }
+
+        .site-nav {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 0.35rem 1rem;
+        }
+
+        .site-nav a {
+            color: rgba(255,255,255,0.88);
+            font-size: 0.82rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 0.35rem 0;
+            border-bottom: 2px solid transparent;
+            transition: var(--transition);
+        }
+
+        .site-nav a:hover {
+            color: var(--gold);
+            border-bottom-color: var(--gold);
+        }
+
+        .theme-toggle {
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.5rem;
+            height: 2.5rem;
+            padding: 0;
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 4px;
+            background: rgba(255,255,255,0.08);
+            color: var(--white);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            background: rgba(201, 162, 39, 0.25);
+            border-color: var(--gold);
+        }
+
+        .theme-toggle .icon-moon,
+        .theme-toggle .icon-sun {
+            width: 1.15rem;
+            height: 1.15rem;
+        }
+
+        .theme-toggle .icon-moon,
+        .theme-toggle .icon-sun {
+            display: block;
+        }
+
+        /* —— Mygtukai —— */
+        .btn {
+            display: inline-block;
+            background: linear-gradient(145deg, var(--gold-mid), var(--gold) 45%, var(--gold-hover));
+            color: var(--charcoal);
+            padding: 1rem 2.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            border-radius: 4px;
+            transition: var(--transition);
+            border: 1px solid rgba(255,255,255,0.15);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            filter: brightness(1.05);
+            box-shadow: 0 4px 18px rgba(0,0,0,0.18);
+        }
+
+        .site-header .btn-nav {
+            padding: 0.45rem 0.9rem;
+            font-size: 0.72rem;
+        }
+
+        /* —— Hero —— */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            isolation: isolate;
+            background-color: #3d3d3d;
+            padding-top: var(--nav-h);
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+            filter: saturate(1.05);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            box-shadow: inset 0 0 100px 50px rgba(0,0,0,0.4);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background:
+                radial-gradient(ellipse 85% 70% at 50% 45%, rgba(42, 43, 42, 0.15) 0%, rgba(42, 43, 42, 0.72) 100%),
+                linear-gradient(rgba(42, 43, 42, 0.55), rgba(42, 43, 42, 0.42));
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 52rem;
+            padding: 0 2rem;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        .hero h1 {
+            color: var(--white);
+            font-size: clamp(2.25rem, 5.5vw + 1rem, 4.25rem);
+            margin-bottom: 1rem;
+            letter-spacing: 0.06em;
+            line-height: 1.12;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 1.2vw + 0.85rem, 1.25rem);
+            margin-bottom: 2.25rem;
+            font-weight: 300;
+            letter-spacing: 0.04em;
+            max-width: 36em;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 1.75rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 4;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.35rem;
+            color: rgba(255,255,255,0.75);
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        .hero-scroll a {
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.35rem;
+            transition: color 0.3s;
+        }
+
+        .hero-scroll a:hover {
+            color: var(--gold);
+        }
+
+        .hero-scroll svg {
+            width: 1.35rem;
+            height: 1.35rem;
+            animation: scrollBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollBounce {
+            0%, 100% { transform: translateY(0); opacity: 0.85; }
+            50% { transform: translateY(6px); opacity: 1; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { letter-spacing: 0.04em; }
+            .hero p { letter-spacing: 0.02em; }
+            .site-nav { font-size: 0.75rem; }
+        }
+
+        @media (max-width: 900px) {
+            .container { padding-top: clamp(2rem, 4vw, 3rem); padding-bottom: clamp(2rem, 4vw, 3rem); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-content { animation: none; }
+            .hero-scroll svg { animation: none; }
+            .card { transition: none; }
+            .card:hover .card-img img { transform: none; }
+            .reveal { opacity: 1 !important; transform: none !important; }
+        }
+
+        /* —— Statistika —— */
+        .stats-strip {
+            background: var(--cream);
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
+
+        [data-theme="dark"] .stats-strip {
+            border-bottom-color: rgba(255,255,255,0.08);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]):not([data-theme="dark"]) .stats-strip {
+                border-bottom-color: rgba(255,255,255,0.08);
+            }
+        }
+
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: var(--section-padding) 2rem;
+        }
+
+        .stat-item strong {
+            display: block;
+            font-family: var(--font-heading);
+            font-size: clamp(1.75rem, 3vw, 2.35rem);
+            color: var(--charcoal);
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .stat-item span {
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-main);
+            opacity: 0.85;
+        }
+
+        @media (max-width: 600px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 1.25rem;
+            }
+        }
+
+        /* —— Apie —— */
+        .about {
+            background-color: var(--white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(2rem, 4vw, 4rem);
+            align-items: center;
+        }
+
+        .about-text {
+            max-width: 65ch;
+        }
+
+        .about-text h2 {
+            font-size: clamp(1.85rem, 2.5vw, 2.5rem);
+            margin-bottom: 1.25rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .about-text h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px;
+            height: 2px;
+            background-color: var(--gold);
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+            font-size: 1.05rem;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        /* —— Citata —— */
+        .quote-section {
+            background: var(--cream);
+            padding: var(--section-padding) 2rem;
+        }
+
+        .quote-block {
+            max-width: 42rem;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .quote-block blockquote {
+            font-family: var(--font-heading);
+            font-size: clamp(1.2rem, 2vw, 1.5rem);
+            font-style: italic;
+            font-weight: 400;
+            color: var(--charcoal);
+            line-height: 1.45;
+        }
+
+        .quote-block cite {
+            display: block;
+            margin-top: 1.25rem;
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            font-style: normal;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            color: var(--text-main);
+            opacity: 0.85;
+        }
+
+        /* —— Objektai —— */
+        .attractions {
+            background-color: var(--soft-gray);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: clamp(2.5rem, 4vw, 4rem);
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.85rem, 2.5vw, 2.5rem);
+            display: inline-block;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background-color: var(--gold);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 900px) {
+            .cards-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .card--featured {
+                grid-column: span 2;
+            }
+            .card--featured .card-img {
+                height: 280px;
+            }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.65);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.06);
+            transition: var(--transition);
+        }
+
+        [data-theme="dark"] .card {
+            background: rgba(36, 36, 38, 0.85);
+            border-color: rgba(255,255,255,0.08);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.12);
+            border-color: rgba(201, 162, 39, 0.35);
+        }
+
+        .card-img {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 0.75rem;
+            left: 0.75rem;
+            z-index: 2;
+            padding: 0.25rem 0.6rem;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--charcoal);
+            background: rgba(255,255,255,0.92);
+            border-radius: 3px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+        }
+
+        [data-theme="dark"] .card-badge {
+            background: rgba(30,30,32,0.92);
+            color: var(--gold);
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .card-img img {
+            transform: scale(1.05);
+        }
+
+        .card-content {
+            padding: 1.75rem 2rem;
+        }
+
+        .card-content h3 {
+            font-size: 1.45rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .card-content p {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            margin-bottom: 1.35rem;
+            font-weight: 300;
+        }
+
+        .card-link {
+            font-family: var(--font-heading);
+            color: var(--gold);
+            font-weight: 600;
+            font-style: italic;
+            display: inline-block;
+            padding-bottom: 2px;
+            background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
+            transition: background-size 0.35s ease, color 0.25s;
+        }
+
+        .card-link:hover {
+            color: var(--charcoal);
+            background-size: 100% 2px;
+            transform: translateX(4px);
+        }
+
+        /* —— Žemėlapis —— */
+        .map-section {
+            background: var(--white);
+            padding-bottom: var(--section-padding);
+        }
+
+        .map-section .container {
+            padding-top: 0;
+        }
+
+        .map-section h2 {
+            font-size: clamp(1.5rem, 2vw, 2rem);
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .map-embed {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.08);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+            aspect-ratio: 16 / 9;
+            min-height: 280px;
+        }
+
+        .map-embed iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* —— Poraštė —— */
+        .footer {
+            background-color: #1f1f21;
+            color: rgba(255,255,255,0.92);
+            padding: var(--section-padding) 2rem 2rem;
+        }
+
+        [data-theme="dark"] .footer {
+            background-color: #121214;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(2rem, 4vw, 4rem);
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h2 {
+            color: var(--white);
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+
+        .footer-brand p {
+            font-weight: 300;
+            opacity: 0.88;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.75rem;
+            height: 2.75rem;
+            color: var(--white);
+            opacity: 0.88;
+            transition: var(--transition);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 6px;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .social-links a:hover {
+            opacity: 1;
+            color: var(--gold);
+            border-color: var(--gold);
+            background: rgba(201, 162, 39, 0.12);
+        }
+
+        .social-links svg {
+            width: 1.25rem;
+            height: 1.25rem;
+            fill: currentColor;
+        }
+
+        .newsletter h3 {
+            color: var(--white);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 0;
+        }
+
+        .newsletter-form input {
+            padding: 1rem;
+            border: none;
+            outline: none;
+            width: 100%;
+            font-family: var(--font-body);
+            border-radius: 3px 0 0 3px;
+            background: rgba(255,255,255,0.95);
+            color: var(--charcoal);
+        }
+
+        .newsletter-form button {
+            border-radius: 0 3px 3px 0;
+        }
+
+        .newsletter-status {
+            margin-top: 0.75rem;
+            font-size: 0.9rem;
+            font-weight: 400;
+            min-height: 1.4em;
+        }
+
+        .newsletter-status[hidden] {
+            display: none;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.12);
+            font-size: 0.85rem;
+            font-weight: 300;
+            opacity: 0.65;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 900px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .site-nav {
+                font-size: 0.72rem;
+                gap: 0.35rem 0.65rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .site-nav {
+                gap: 0.5rem;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .newsletter-form input, .newsletter-form button {
+                border-radius: 3px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="#main-content" class="skip-link">Pereiti prie turinio</a>
+
+    <header class="site-header" id="top">
+        <a class="logo" href="#top">Milanas</a>
+        <nav class="site-nav" aria-label="Pagrindinė navigacija">
+            <a href="#stats">Skaičiai</a>
+            <a href="#about">Apie</a>
+            <a href="#attractions">Objektai</a>
+            <a href="#quote">Citata</a>
+            <a href="#map">Žemėlapis</a>
+            <a href="#contact">Kontaktai</a>
+        </nav>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Perjungti šviesų ir tamsų režimą">
+            <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M21.64 13a9 9 0 01-11.31-11.31A7 7 0 1019 21.61a9 9 0 002.64-8.61z"/></svg>
+            <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 18a6 6 0 100-12 6 6 0 000 12zm0-16a1 1 0 011 1v2a1 1 0 11-2 0V3a1 1 0 011-1zm0 18a1 1 0 01-1-1v-2a1 1 0 112 0v2a1 1 0 01-1 1zM5.64 5.64a1 1 0 010 1.41L4.93 7.76A1 1 0 113.52 6.35l.71-.71a1 1 0 011.41 0zm12.02 12.02a1 1 0 010 1.41l-.71.71a1 1 0 11-1.41-1.41l.71-.71a1 1 0 011.41 0zM4 12a1 1 0 011-1h2a1 1 0 110 2H5a1 1 0 01-1-1zm15-1a1 1 0 100 2h2a1 1 0 100-2h-2zM6.35 17.65a1 1 0 010-1.41l.71-.71a1 1 0 111.41 1.41l-.71.71a1 1 0 01-1.41 0zm12.02-12.02a1 1 0 010-1.41 1 1 0 011.41 0l.71.71a1 1 0 11-1.41 1.41l-.71-.71a1 1 0 010-1.41z"/></svg>
+        </button>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-heading">
+        <img class="hero-bg" src="images/milan-1.jpg" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
+        <div class="hero-content">
+            <h1 id="hero-heading">Atrask Milaną</h1>
+            <p>Globali mados, dizaino, meno ir nepakartojamos istorijos sostinė.</p>
+            <a href="#about" class="btn">Pažink miestą</a>
+        </div>
+        <div class="hero-scroll">
+            <a href="#stats">
+                <span>Žemiau</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+            </a>
+        </div>
+    </section>
+
+    <section id="stats" class="stats-strip reveal" aria-label="Milanas trumpai">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <strong>1386</strong>
+                <span>metai (Duomo pradžia)</span>
+            </div>
+            <div class="stat-item">
+                <strong>~6,5 mln</strong>
+                <span>lankytojų / metai (regionas)</span>
+            </div>
+            <div class="stat-item">
+                <strong>181 km²</strong>
+                <span>miesto plotas</span>
+            </div>
+        </div>
+    </section>
+
+    <main id="main-content">
+        <section id="about" class="about reveal" aria-labelledby="about-heading">
+            <div class="container about-grid">
+                <div class="about-text">
+                    <h2 id="about-heading">Kultūros audinys</h2>
+                    <p>Milanas yra metropolija, kur senoji istorija ir šiuolaikiškumas sklandžiai persipina. Nuo gotikinio Duomo bokštų rašto iki „Quadrilatero della Moda“ boutique kiekviena gatvė pasakoja savo istoriją.</p>
+                    <p>Patirkite pasaulinio lygio virtuvę, gyvybingą naktinį gyvenimą ir dizaino kultūrą, kuri formuoja pasaulines tendencijas. Milanas – ne tik kelionės tikslas, tai gyvenimo būdas.</p>
+                </div>
+                <div class="about-image">
+                    <img src="images/milan-2.jpg" alt="Milano architektūra ir gatvių gyvenimas" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='images/milan-1.jpg';">
+                </div>
+            </div>
+        </section>
+
+        <section id="quote" class="quote-section reveal" aria-labelledby="quote-heading">
+            <h2 id="quote-heading" class="visually-hidden">Citata</h2>
+            <div class="quote-block">
+                <blockquote>
+                    „Elegancija nėra išsiskyrimas dėmesio – ji yra būdas būti prisimintam.“
+                </blockquote>
+                <cite>Giorgio Armani</cite>
+            </div>
+        </section>
+
+        <section id="attractions" class="attractions reveal" aria-labelledby="attractions-heading">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="attractions-heading">Svarbiausi objektai</h2>
+                </div>
+                <div class="cards-grid">
+
+                    <article class="card card--featured">
+                        <div class="card-img">
+                            <span class="card-badge">UNESCO</span>
+                            <img src="images/milan-3.jpg" alt="Milano katedra Duomo" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='images/milan-1.jpg';">
+                        </div>
+                        <div class="card-content">
+                            <h3>Duomo di Milano</h3>
+                            <p>Gotikinės architektūros šedevras, kurio statyba truko beveik šešis šimtmečius. Pakilkite į terasas ir pamatykite miestą iš viršaus.</p>
+                            <a href="https://www.duomomilano.it/en" class="card-link" target="_blank" rel="noopener noreferrer">Sužinoti daugiau</a>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-img">
+                            <span class="card-badge">1867</span>
+                            <img src="images/milan-4.jpg" alt="Viktoro Emanuelio II galerija" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='images/milan-1.jpg';">
+                        </div>
+                        <div class="card-content">
+                            <h3>Galleria Vittorio Emanuele II</h3>
+                            <p>Seniausias veikiantis prekybos galerijos pastatas Italijoje – stiklinis skliautas ir vieni prabangiausių pasaulio butikų.</p>
+                            <a href="https://www.yesmilano.it/en/see-and-do/venues/galleria-vittorio-emanuele-ii" class="card-link" target="_blank" rel="noopener noreferrer">Sužinoti daugiau</a>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-img">
+                            <span class="card-badge">XV a.</span>
+                            <img src="images/milan-5.jpg" alt="Sforcų pilis Milane" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='images/milan-1.jpg';">
+                        </div>
+                        <div class="card-content">
+                            <h3>Castello Sforzesco</h3>
+                            <p>Didinga XV a. pilis, pastatyta Milano hercogo. Šiandien čia įsikūrę svarbiausi miesto muziejai ir meno kolekcijos.</p>
+                            <a href="https://www.milanocastello.it/en" class="card-link" target="_blank" rel="noopener noreferrer">Sužinoti daugiau</a>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="map" class="map-section reveal" aria-labelledby="map-heading">
+            <div class="container">
+                <h2 id="map-heading">Milanas žemėlapyje</h2>
+                <div class="map-embed">
+                    <iframe title="Piazza del Duomo, Milanas" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"
+                        src="https://www.google.com/maps?q=Piazza+del+Duomo,+Milano,+Italija&output=embed"></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" id="contact">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h2>Milano</h2>
+                <p>Pajusk eleganciją, paragauk kultūros ir gyvenk mada.</p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/yesmilano/" target="_blank" rel="noopener noreferrer" aria-label="YesMilano Instagram">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                    </a>
+                    <a href="https://www.facebook.com/yesmilano" target="_blank" rel="noopener noreferrer" aria-label="YesMilano Facebook">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    </a>
+                    <a href="https://x.com/yesmilano" target="_blank" rel="noopener noreferrer" aria-label="YesMilano X">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="newsletter">
+                <h3>Prenumeruok naujienas</h3>
+                <form class="newsletter-form" id="newsletter-form" method="POST" action="#">
+                    <input type="email" name="email" id="newsletter-email" autocomplete="email" placeholder="Įveskite el. pašto adresą" required aria-required="true" aria-describedby="newsletter-status">
+                    <input type="hidden" name="_subject" value="Milanas – naujienlaiškio užklausa">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+                    <button type="submit" class="btn">Prenumeruoti</button>
+                </form>
+                <p id="newsletter-status" class="newsletter-status" role="status" aria-live="polite" hidden></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Atrask Milaną. Visos teisės saugomos.</p>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            var FORMSUBMIT_EMAIL = '';
+
+            var form = document.getElementById('newsletter-form');
+            var statusEl = document.getElementById('newsletter-status');
+            if (form && statusEl) {
+                form.addEventListener('submit', function (e) {
+                    if (!FORMSUBMIT_EMAIL) {
+                        e.preventDefault();
+                        statusEl.hidden = false;
+                        statusEl.textContent = 'Prenumeratai aktyvuoti į index.html skripte įrašykite savo el. paštą į kintamąjį FORMSUBMIT_EMAIL (FormSubmit paslauga, nemokama).';
+                        return;
+                    }
+                    form.action = 'https://formsubmit.co/' + encodeURIComponent(FORMSUBMIT_EMAIL);
+                    form.setAttribute('action', form.action);
+                    statusEl.hidden = false;
+                    statusEl.textContent = 'Siunčiama…';
+                });
+            }
+
+            var root = document.documentElement;
+            var metaTheme = document.getElementById('meta-theme');
+            var toggle = document.getElementById('theme-toggle');
+
+            function getStoredTheme() {
+                try { return localStorage.getItem('theme'); } catch (e) { return null; }
+            }
+
+            function isEffectivelyDark() {
+                var t = root.getAttribute('data-theme');
+                if (t === 'dark') return true;
+                if (t === 'light') return false;
+                return window.matchMedia('(prefers-color-scheme: dark)').matches;
+            }
+
+            function syncThemeIcons() {
+                if (!toggle) return;
+                var moon = toggle.querySelector('.icon-moon');
+                var sun = toggle.querySelector('.icon-sun');
+                if (!moon || !sun) return;
+                var dark = isEffectivelyDark();
+                moon.style.display = dark ? 'none' : 'block';
+                sun.style.display = dark ? 'block' : 'none';
+            }
+
+            function setTheme(theme) {
+                if (theme === 'dark' || theme === 'light') {
+                    root.setAttribute('data-theme', theme);
+                    try { localStorage.setItem('theme', theme); } catch (e) {}
+                } else {
+                    root.removeAttribute('data-theme');
+                    try { localStorage.removeItem('theme'); } catch (e) {}
+                }
+                if (metaTheme) {
+                    metaTheme.setAttribute('content', isEffectivelyDark() ? '#121214' : '#2A2B2A');
+                }
+                syncThemeIcons();
+            }
+
+            var stored = getStoredTheme();
+            if (stored === 'dark' || stored === 'light') {
+                setTheme(stored);
+            } else {
+                syncThemeIcons();
+                if (metaTheme) {
+                    metaTheme.setAttribute('content', isEffectivelyDark() ? '#121214' : '#2A2B2A');
+                }
+            }
+
+            if (toggle) {
+                toggle.addEventListener('click', function () {
+                    setTheme(isEffectivelyDark() ? 'light' : 'dark');
+                });
+            }
+
+            try {
+                window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+                    if (!getStoredTheme()) syncThemeIcons();
+                });
+            } catch (e) {
+                window.matchMedia('(prefers-color-scheme: dark)').addListener(function () {
+                    if (!getStoredTheme()) syncThemeIcons();
+                });
+            }
+
+            var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (!reduceMotion) {
+                var els = document.querySelectorAll('.reveal');
+                if (els.length && 'IntersectionObserver' in window) {
+                    var obs = new IntersectionObserver(function (entries) {
+                        entries.forEach(function (entry) {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('is-visible');
+                                obs.unobserve(entry.target);
+                            }
+                        });
+                    }, { root: null, rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+                    els.forEach(function (el) { obs.observe(el); });
+                } else {
+                    els.forEach(function (el) { el.classList.add('is-visible'); });
+                }
+            } else {
+                document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-visible'); });
+            }
+        })();
+    </script>
+</body>
+</html>
